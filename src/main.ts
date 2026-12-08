@@ -12,6 +12,7 @@ import {
   isLightColor,
   setupBrandingLogo,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -243,6 +244,7 @@ function updateDate(els: NewsElements, config: FeedConfig) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  setupSentry('rss-reader-app')
   setupErrorHandling()
 
   const { primary } = setupTheme()
