@@ -4,6 +4,7 @@ import './css/style.css'
 import '@screenly/edge-apps/components'
 import { parseFeed } from '@rowanmanning/feed-parser'
 import {
+  getSetting,
   formatLocalizedDate,
   getCorsProxyUrl,
   getLocale,
@@ -12,6 +13,7 @@ import {
   isLightColor,
   setupBrandingLogo,
   setupErrorHandling,
+  setupSentry,
   setupTheme,
   signalReady,
 } from '@screenly/edge-apps'
@@ -243,6 +245,11 @@ function updateDate(els: NewsElements, config: FeedConfig) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // The manifest documents enable_analytics as the switch for Sentry, and
+  // setupSentry() in @screenly/edge-apps doesn't read it yet.
+  if (getSetting<string>('enable_analytics') !== 'false') {
+    setupSentry('rss-reader-app')
+  }
   setupErrorHandling()
 
   const { primary } = setupTheme()
